@@ -748,8 +748,8 @@
     .nav-cart { padding: 8px 14px; font-size: 10px; }
     nav > div { gap: 8px !important; }
 
-    .hero { height: 100svh; min-height: 560px; }
-    .hero-content { padding: 0 20px; max-width: 100%; }
+    .hero { height: 100svh; min-height: 560px; align-items: flex-start; }
+    .hero-content { padding: 0 20px; max-width: 100%; padding-top: 90px; }
     .hero-title { font-size: clamp(38px,11vw,56px); }
     .hero-desc { font-size: 13px; margin-bottom: 32px; }
     .hero-cta { flex-direction: column; gap: 10px; align-items: flex-start; }
@@ -994,98 +994,108 @@
   .product-name { color: #f0ede8; }
   .product-price { color: rgba(240,237,232,0.75); }
 
-  /* Hero: asegurar que el contenido no quede bajo el nav */
+  /* Hero: productos en una columna en móvil */
   @media (max-width: 640px) {
-    .hero-content { padding-top: 80px; }
     .products-grid { grid-template-columns: 1fr; }
   }
 
   /* ── ASISTENTE VIRTUAL ── */
   .asst-btn {
     position: fixed; bottom: 30px; right: 30px; z-index: 390;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: oklch(0.48 0.2 25); border: none;
-    color: #fff; cursor: pointer;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: #111010; border: none; color: #fff; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.28);
-    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.32);
+    transition: background 0.25s, transform 0.25s;
   }
-  .asst-btn:hover { background: oklch(0.43 0.2 25); transform: scale(1.08); }
-  .asst-btn.open { transform: rotate(15deg) scale(1.08); }
+  .asst-btn:hover { background: oklch(0.48 0.2 25); transform: scale(1.07); }
+  .asst-btn.open  { background: oklch(0.48 0.2 25); }
 
-  @keyframes asstIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0)   scale(1);    }
-  }
+  @keyframes asstIn  { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes asstOut { from { opacity:1; transform:translateY(0);    } to { opacity:0; transform:translateY(10px); } }
+
   .asst-panel {
-    position: fixed; bottom: 100px; right: 30px; z-index: 390;
-    width: 340px;
-    background: #fafaf8; border: 1px solid #e0ddd8;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.16);
+    position: fixed; bottom: 92px; right: 30px; z-index: 390;
+    width: 310px; background: #fafaf8;
+    border: 1px solid #e0ddd8;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.13);
     display: flex; flex-direction: column;
-    animation: asstIn 0.3s cubic-bezier(0.16,1,0.3,1);
-    max-height: calc(100vh - 140px);
+    max-height: calc(100vh - 128px);
+    animation: asstIn 0.32s cubic-bezier(0.16,1,0.3,1);
   }
+  .asst-panel.closing { animation: asstOut 0.22s ease forwards; }
+
   .asst-head {
-    padding: 14px 20px;
-    background: oklch(0.48 0.2 25); color: #fff;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-shrink: 0;
+    padding: 14px 18px; background: #111010; color: #fff;
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
   }
-  .asst-head span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px; font-weight: 300; letter-spacing: 0.12em;
-  }
-  .asst-head button {
-    background: none; border: none; color: rgba(255,255,255,0.75);
-    cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;
-  }
-  .asst-head button:hover { color: #fff; }
-  .asst-body {
-    flex: 1; overflow-y: auto; padding: 18px 16px;
-    display: flex; flex-direction: column; gap: 12px;
-    min-height: 120px;
-  }
-  .asst-msg { display: flex; gap: 10px; align-items: flex-start; }
-  .asst-msg.user { flex-direction: row-reverse; }
-  .asst-avatar {
-    width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
-    background: oklch(0.94 0.04 25);
+  .asst-head-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: oklch(0.48 0.2 25);
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; color: oklch(0.48 0.2 25);
+    font-size: 14px; flex-shrink: 0;
   }
+  .asst-head-info { flex: 1; }
+  .asst-head-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-weight: 300; letter-spacing: 0.06em;
+  }
+  .asst-head-sub {
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 1px;
+  }
+  .asst-head-close {
+    background: none; border: none; color: rgba(255,255,255,0.4);
+    cursor: pointer; font-size: 14px; line-height: 1; padding: 4px;
+    transition: color 0.2s;
+  }
+  .asst-head-close:hover { color: #fff; }
+
+  .asst-body {
+    flex: 1; overflow-y: auto; padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .asst-msg { display: flex; gap: 0; align-items: flex-end; }
+  .asst-msg.user { justify-content: flex-end; }
+
   .asst-bubble {
-    max-width: 230px; padding: 9px 13px;
-    font-size: 12px; line-height: 1.65; color: #2a2622;
-    background: #f0ede8;
+    max-width: 224px; padding: 9px 13px;
+    font-size: 12px; line-height: 1.7; color: #2a2622;
+    background: #f0ede8; border-left: 2px solid #e0ddd8;
   }
   .asst-msg.user .asst-bubble {
-    background: oklch(0.48 0.2 25); color: #fff;
+    background: #111010; color: rgba(255,255,255,0.88);
+    border-left: none; border-right: 2px solid oklch(0.48 0.2 25);
   }
   .asst-view-btn {
-    margin-top: 8px;
-    background: oklch(0.48 0.2 25); border: none; color: #fff;
-    padding: 8px 14px; font-family: 'Inter', sans-serif;
-    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-    cursor: pointer; transition: background 0.2s; display: block; width: 100%;
-    text-align: left;
+    margin-top: 7px; background: none;
+    border: 1px solid oklch(0.48 0.2 25);
+    color: oklch(0.48 0.2 25); padding: 7px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, color 0.2s;
+    display: block; width: 100%; text-align: left;
   }
-  .asst-view-btn:hover { background: oklch(0.43 0.2 25); }
+  .asst-view-btn:hover { background: oklch(0.48 0.2 25); color: #fff; }
+
   .asst-opts {
-    padding: 12px 16px; border-top: 1px solid #e8e5e0;
-    display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+    padding: 10px 14px 12px; border-top: 1px solid #ebe8e3;
+    display: flex; flex-direction: column; flex-shrink: 0;
   }
   .asst-opt {
-    background: none; border: 1px solid #d8d5d0;
-    color: #4a4440; padding: 9px 14px; text-align: left;
-    font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.08em;
-    cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+    background: none; border: none;
+    border-bottom: 1px solid #ebe8e3;
+    color: #8a8480; padding: 10px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; letter-spacing: 0.06em; text-align: left;
+    cursor: pointer; transition: color 0.2s, padding-left 0.2s;
   }
-  .asst-opt:hover { border-color: oklch(0.48 0.2 25); color: oklch(0.48 0.2 25); background: oklch(0.97 0.02 25); }
+  .asst-opt:last-child { border-bottom: none; padding-bottom: 0; }
+  .asst-opt:hover { color: #111010; padding-left: 5px; }
 
   @media (max-width: 640px) {
-    .asst-panel { width: calc(100vw - 32px); right: 16px; bottom: 84px; }
-    .asst-btn   { bottom: 16px; right: 16px; width: 50px; height: 50px; }
+    .asst-panel { width: calc(100vw - 28px); right: 14px; bottom: 76px; }
+    .asst-btn   { bottom: 14px; right: 14px; width: 46px; height: 46px; }
   }
 </style>
 </head>
@@ -1155,24 +1165,24 @@ const PRODUCTS = [
 { id: 1, brand: 'Bicycle', name: 'Rider Back Standard', subtitle: 'La baraja más icónica del mundo', price: 8.99, category: 'Standard',
   colors: [{ id: 'red', label: 'Rojo', hex: '#b91c1c' }, { id: 'blue', label: 'Azul', hex: '#1d4ed8' }, { id: 'black', label: 'Negro', hex: '#1a1a1a' }],
   images: ['EliteCards-handoff/elitecards/project/uploads/bicycle standard/Gemini_Generated_Image_ghbd44ghbd44ghbd.png', 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85', 'https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85'],
-  desc: 'La Bicycle Rider Back es la baraja de referencia mundial. Fabricada con papel Air-Cushion Finish de calidad casino, ofrece durabilidad y manejo insuperables tanto para póker como para cardismo.',
+  desc: 'La Bicycle Rider Back es la baraja de referencia mundial. Fabricada con papel Air-Cushion Finish de calidad casino, ofrece durabilidad y manejo insuperables tanto para póker como para cardistry.',
   tags: ['Air-Cushion Finish', 'USPCC', 'Poker size'] },
 { id: 2, brand: 'Bee', name: 'Club Special No.92', subtitle: 'La favorita de los casinos', price: 11.99, category: 'Casino',
   colors: [{ id: 'red', label: 'Rojo', hex: '#b91c1c' }, { id: 'blue', label: 'Azul', hex: '#1d4ed8' }],
   images: ['https://images.unsplash.com/photo-1541278107931-e006523892df?w=900&q=85', 'https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85', 'https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=900&q=85'],
   desc: 'Las Bee Club Special son las cartas preferidas por los casinos de Las Vegas. Sin bordes blancos y acabado diamond back para juego de alto nivel.',
   tags: ['Sin márgenes', 'Diamond Back', 'Casino grade'] },
-{ id: 3, brand: 'Tally-Ho', name: 'Circle Back', subtitle: 'Precisión para cardismo', price: 13.99, category: 'Cardismo',
+{ id: 3, brand: 'Tally-Ho', name: 'Circle Back', subtitle: 'Precisión para cardistry', price: 13.99, category: 'Cardistry',
   colors: [{ id: 'red', label: 'Rojo', hex: '#b91c1c' }, { id: 'blue', label: 'Azul', hex: '#1d4ed8' }],
   images: ['https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85', 'https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=900&q=85', 'https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85'],
   desc: 'Las Tally-Ho Circle Back son el estándar de oro entre magos y cardistas. Su diseño circular permite detección de rotación y su suavidad facilita cortes perfectos.',
-  tags: ['Cardismo', 'USPCC', 'Fan Back'] },
+  tags: ['Cardistry', 'USPCC', 'Fan Back'] },
 { id: 4, brand: 'Bicycle', name: 'Black Ghost 2nd Edition', subtitle: 'Misterio en cada carta', price: 18.99, category: 'Magia',
   colors: [{ id: 'black', label: 'Negro', hex: '#1a1a1a' }, { id: 'ghost', label: 'Ghost', hex: '#3a3540' }],
   images: ['https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85', 'https://images.unsplash.com/photo-1541278107931-e006523892df?w=900&q=85', 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85'],
   desc: 'La Black Ghost es una baraja de edición limitada para magos. Sus pips fantasma y diseño oscuro potencian cualquier efecto de magia con impacto visual único.',
   tags: ['Edición Limitada', 'Magos', 'Ghost pips'] },
-{ id: 5, brand: 'Tally-Ho', name: 'Fan Back', subtitle: 'El clásico del cardismo', price: 13.99, category: 'Cardismo',
+{ id: 5, brand: 'Tally-Ho', name: 'Fan Back', subtitle: 'El clásico del cardistry', price: 13.99, category: 'Cardistry',
   colors: [{ id: 'red', label: 'Rojo', hex: '#b91c1c' }, { id: 'blue', label: 'Azul', hex: '#1d4ed8' }],
   images: ['https://images.unsplash.com/photo-1541278107931-e006523892df?w=900&q=85', 'https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=900&q=85', 'https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85'],
   desc: 'La Tally-Ho Fan Back con su icónico diseño de abanico es la compañera ideal de magos profesionales. Numerada y sellada de fábrica.',
@@ -1187,11 +1197,11 @@ const PRODUCTS = [
   images: ['https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85', 'https://images.unsplash.com/photo-1541278107931-e006523892df?w=900&q=85', 'https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=900&q=85'],
   desc: 'Las Aviator Jumbo Index ofrecen índices extra grandes para lectura rápida en cualquier mesa. Fabricadas por USPCC con el mismo estándar que Bicycle.',
   tags: ['Jumbo Index', 'USPCC', 'Poker'] },
-{ id: 8, brand: 'NOC', name: 'Original Deck', subtitle: 'Minimalismo para cardistas', price: 15.99, category: 'Cardismo',
+{ id: 8, brand: 'NOC', name: 'Original Deck', subtitle: 'Minimalismo para cardistas', price: 15.99, category: 'Cardistry',
   colors: [{ id: 'red', label: 'Rojo', hex: '#b91c1c' }, { id: 'navy', label: 'Navy', hex: '#1e3a5f' }, { id: 'black', label: 'Negro', hex: '#1a1a1a' }],
   images: ['https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85', 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85', 'https://images.unsplash.com/photo-1541278107931-e006523892df?w=900&q=85'],
   desc: 'Las NOC son el sueño de cualquier cardista: diseño minimalista total sin índices en el dorso. Favorita de los mejores cardistas del mundo para técnica pura.',
-  tags: ['Minimalista', 'Cardismo', 'No back index'] },
+  tags: ['Minimalista', 'Cardistry', 'No back index'] },
 { id: 9, brand: 'Theory11', name: 'Monarchs', subtitle: 'La baraja más elegante', price: 22.99, category: 'Coleccionismo',
   colors: [{ id: 'blue', label: 'Azul Real', hex: '#1a3a6e' }, { id: 'red', label: 'Rojo', hex: '#8b1a1a' }],
   images: ['https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=900&q=85', 'https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=900&q=85', 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=85'],
@@ -1607,7 +1617,7 @@ const REVIEWS = [
   { name: 'Sofía R.', meta: 'Maga de escenario · México DF', text: '"Las Black Ghost son simplemente perfectas para mis efectos. El aspecto visual es brutal y los clientes quedan asombrados."', stars: 5, emoji: '✨', product: 'Black Ghost 2nd Ed.' },
   { name: 'Andrés T.', meta: 'Jugador de póker · Buenos Aires', text: '"Las Bee son las únicas que uso desde hace años. El envío fue rapidísimo y el estado de la baraja, impecable."', stars: 5, emoji: '♠', product: 'Bee Club Special' },
   { name: 'Lucía P.', meta: 'Coleccionista · Barcelona', text: '"El packaging de la Gold Edition es espectacular. Un regalo perfecto para cualquier apasionado de las cartas."', stars: 5, emoji: '🌟', product: 'Bicycle Gold Edition' },
-  { name: 'Miguel F.', meta: 'Cardista · Bogotá', text: '"Las NOC cambiaron mi forma de hacer cardismo. Minimalismo total, tacto increíble. No usaré otra baraja."', stars: 5, emoji: '🎴', product: 'NOC Original Deck' },
+  { name: 'Miguel F.', meta: 'Cardista · Bogotá', text: '"Las NOC cambiaron mi forma de hacer cardistry. Minimalismo total, tacto increíble. No usaré otra baraja."', stars: 5, emoji: '🎴', product: 'NOC Original Deck' },
   { name: 'Valentina G.', meta: 'Profesora de magia · Lima', text: '"Compro mis Bicycle Rider Back aquí desde hace 2 años. Precio justo, envío rápido y calidad garantizada siempre."', stars: 5, emoji: '♥', product: 'Bicycle Rider Back' }
 ];
 
@@ -1674,7 +1684,7 @@ const ASSISTANT_FLOW = {
     opts: [
       { label: 'Póker', next: 'poker' },
       { label: 'Magia', next: 'magic' },
-      { label: 'Cardismo', next: 'cardistry' },
+      { label: 'Cardistry', next: 'cardistry' },
       { label: 'Colección', next: 'collection' },
     ]
   },
@@ -1693,7 +1703,7 @@ const ASSISTANT_FLOW = {
     ]
   },
   cardistry: {
-    bot: '¿Cuál es tu nivel en cardismo?',
+    bot: '¿Cuál es tu nivel en cardistry?',
     opts: [
       { label: 'Estoy empezando', next: 'rec_3' },
       { label: 'Intermedio / Avanzado', next: 'rec_8' },
@@ -1708,16 +1718,17 @@ const ASSISTANT_FLOW = {
   },
   rec_1: { bot: 'Tu baraja ideal es la Bicycle Rider Back Standard — la más icónica del mundo, duradera y perfecta para cualquier mesa.', productId: 1, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
   rec_2: { bot: 'Para juego de alto nivel te recomiendo la Bee Club Special No.92 — favorita de los casinos de Las Vegas, sin márgenes blancos y acabado profesional.', productId: 2, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
-  rec_3: { bot: 'Para empezar en cardismo, la Tally-Ho Circle Back es perfecta — suave, precisa y su diseño circular te ayuda a detectar rotaciones.', productId: 3, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
+  rec_3: { bot: 'Para empezar en cardistry, la Tally-Ho Circle Back es perfecta — suave, precisa y su diseño circular te ayuda a detectar rotaciones.', productId: 3, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
   rec_4: { bot: 'Para magia visual impactante, la Bicycle Black Ghost 2nd Edition es tu arma — diseño oscuro y pips fantasma que potencian cualquier efecto.', productId: 4, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
   rec_5: { bot: 'Para magia clásica de escenario, la Tally-Ho Fan Back es la elección ideal — numerada, sellada y usada por magos profesionales en todo el mundo.', productId: 5, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
   rec_6: { bot: 'Para regalo o colección de lujo, la Bicycle Gold Edition es insuperable — foil dorado real, estuche rígido premium. Un objeto de deseo.', productId: 6, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
-  rec_8: { bot: 'Para cardismo avanzado, las NOC Original Deck son la elección de los mejores cardistas del mundo — minimalismo total, tacto excepcional.', productId: 8, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
+  rec_8: { bot: 'Para cardistry avanzado, las NOC Original Deck son la elección de los mejores cardistas del mundo — minimalismo total, tacto excepcional.', productId: 8, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
   rec_9: { bot: 'Para una colección premium, las Theory11 Monarchs son consideradas la baraja más bella jamás fabricada — diseño inspirado en la realeza.', productId: 9, opts: [{ label: '↩ Volver al inicio', next: 'start' }] },
 };
 
 function Assistant({ products, onViewProduct }) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [step, setStep] = useState('start');
   const [msgs, setMsgs] = useState([]);
   const bodyRef = useRef(null);
@@ -1730,7 +1741,13 @@ function Assistant({ products, onViewProduct }) {
   const openChat = () => {
     setMsgs([{ from: 'bot', text: ASSISTANT_FLOW.start.bot }]);
     setStep('start');
+    setClosing(false);
     setOpen(true);
+  };
+
+  const closeChat = () => {
+    setClosing(true);
+    setTimeout(() => { setOpen(false); setClosing(false); }, 220);
   };
 
   const pick = (opt) => {
@@ -1745,21 +1762,24 @@ function Assistant({ products, onViewProduct }) {
   return (
     <>
       {open && (
-        <div className="asst-panel">
+        <div className={`asst-panel${closing ? ' closing' : ''}`}>
           <div className="asst-head">
-            <span>Asesor de Barajas</span>
-            <button onClick={() => setOpen(false)}>✕</button>
+            <div className="asst-head-icon">♠</div>
+            <div className="asst-head-info">
+              <div className="asst-head-name">John</div>
+              <div className="asst-head-sub">Asesor Personal</div>
+            </div>
+            <button className="asst-head-close" onClick={closeChat}>✕</button>
           </div>
           <div className="asst-body" ref={bodyRef}>
             {msgs.map((m, i) => (
               <div key={i} className={`asst-msg ${m.from}`}>
-                {m.from === 'bot' && <span className="asst-avatar">♠</span>}
                 <div>
                   <div className="asst-bubble">{m.text}</div>
                   {m.productId && (
                     <button className="asst-view-btn" onClick={() => {
                       onViewProduct(products.find(p => p.id === m.productId));
-                      setOpen(false);
+                      closeChat();
                     }}>
                       Ver producto →
                     </button>
@@ -1775,8 +1795,10 @@ function Assistant({ products, onViewProduct }) {
           </div>
         </div>
       )}
-      <button className={`asst-btn${open ? ' open' : ''}`} onClick={open ? () => setOpen(false) : openChat} aria-label="Asesor de barajas">
-        <svg width="22" height="22" viewBox="0 0 40 44" fill="currentColor">
+      <button className={`asst-btn${open ? ' open' : ''}`}
+        onClick={open ? closeChat : openChat}
+        aria-label="Hablar con John">
+        <svg width="19" height="19" viewBox="0 0 40 44" fill="currentColor">
           <path d="M20 2C16 7 2 13 2 22c0 6 5 10 11 9-2 4-4 7-8 9h30c-4-2-6-5-8-9 6 1 11-3 11-9 0-9-14-15-18-20z"/>
         </svg>
       </button>
